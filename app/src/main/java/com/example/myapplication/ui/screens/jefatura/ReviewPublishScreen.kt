@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.myapplication.ui.components.MaterialManager
+import com.example.myapplication.ui.components.UnidadesPanel
 import com.example.myapplication.ui.components.UtpTopHeaderBar
 import com.example.myapplication.ui.theme.*
 
@@ -70,7 +71,7 @@ fun ReviewPublishScreen(
         Column(modifier = Modifier.fillMaxSize()) {
             UtpTopHeaderBar(
                 userRole = "JEFATURA",
-                userName = "Jefe UTP",
+                userName = com.example.myapplication.data.remote.Session.nombre,
                 showBack = false,
                 onAccountSettings = onAccountSettings,
                 onLogout = onLogout
@@ -103,91 +104,8 @@ fun ReviewPublishScreen(
                 // Autorizar o rechazar el material de los docentes, y subir material propio
                 item { MaterialManager(rol = "JEFATURA") }
 
-                items(listaUnidades) { unidad ->
-                    val isPending = unidad.estado == "PENDIENTE"
-                    val (badgeBg, badgeText) = if (isPending) {
-                        Pair(Color(0xFFFEF3C7), Color(0xFFD97706))
-                    } else {
-                        Pair(UtpBadgeGreenBg, UtpBadgeGreenText)
-                    }
-
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(containerColor = UtpCardBackground),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
-                    ) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Surface(
-                                        shape = RoundedCornerShape(6.dp),
-                                        color = UtpPurpleSoft
-                                    ) {
-                                        Text(
-                                            text = unidad.asignatura,
-                                            color = UtpPurplePrimary,
-                                            fontSize = 10.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                                        )
-                                    }
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = unidad.unidadCodigo,
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = UtpTextSecondary
-                                    )
-                                }
-
-                                Surface(
-                                    shape = RoundedCornerShape(6.dp),
-                                    color = badgeBg
-                                ) {
-                                    Text(
-                                        text = unidad.estado,
-                                        color = badgeText,
-                                        fontSize = 10.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                                    )
-                                }
-                            }
-
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Text(unidad.titulo, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = UtpTextPrimary)
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text(unidad.descripcion, fontSize = 12.sp, color = UtpTextSecondary)
-
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Text("Enviado por: ${unidad.docente} (${unidad.fechaSolicitud})", fontSize = 11.sp, color = UtpTextSecondary)
-
-                            Spacer(modifier = Modifier.height(12.dp))
-
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.End,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Button(
-                                    onClick = { unidadSeleccionadaModal = unidad },
-                                    colors = ButtonDefaults.buttonColors(containerColor = UtpPurplePrimary),
-                                    shape = RoundedCornerShape(10.dp),
-                                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
-                                ) {
-                                    Icon(Icons.Default.Info, contentDescription = null, modifier = Modifier.size(14.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Detalles de Unidad", fontSize = 11.sp, color = Color.White, fontWeight = FontWeight.Bold)
-                                }
-                            }
-                        }
-                    }
-                }
+                // Unidades reales: las que envían los docentes llegan aquí para aprobarse o rechazarse
+                item { UnidadesPanel(rol = "JEFATURA") }
 
                 item { Spacer(modifier = Modifier.height(100.dp)) }
             }

@@ -4,37 +4,38 @@ import com.example.myapplication.data.model.DocenteModel
 import com.example.myapplication.data.model.EstudianteAvance
 import com.example.myapplication.data.model.SolicitudPermiso
 
-class TeacherRepository {
-
-    private val solicitudesMutables = mutableListOf(
-        SolicitudPermiso(
-            id = "sol_1",
-            titulo = "Modificación de secuencia OA1 Matemática",
-            tipoPermiso = "Cambio de Planificación",
-            fechaSolicitud = "14 Oct 2026",
-            estado = "ACEPTADO",
-            motivoDocente = "Se requiere incluir 1 clase extra de nivelación antes de la prueba final.",
-            respuestaUtp = "Aprobado por Jefatura UTP. Se actualizó el calendario escolar del curso."
-        ),
-        SolicitudPermiso(
-            id = "sol_2",
-            titulo = "Aplicación de Evaluación Diferida (Lucas Morales)",
-            tipoPermiso = "Evaluación Diferida",
-            fechaSolicitud = "22 Oct 2026",
-            estado = "PENDIENTE",
-            motivoDocente = "Estudiante presentó licencia médica durante la prueba sumativa.",
-            respuestaUtp = "En revisión por la Coordinadora PIE y UTP."
-        ),
-        SolicitudPermiso(
-            id = "sol_3",
-            titulo = "Salida Pedagógica a Museo de Ciencias",
-            tipoPermiso = "Permiso Administrativo",
-            fechaSolicitud = "28 Oct 2026",
-            estado = "RECHAZADO",
-            motivoDocente = "Actividad complementaria para la unidad de Seres Vivos.",
-            respuestaUtp = "Rechazado debido a tope de fechas con la semana de evaluaciones globales."
-        )
+// Compartida: así lo que envía una pantalla lo ve la otra
+private val solicitudesMutables = mutableListOf(
+    SolicitudPermiso(
+        id = "sol_1",
+        titulo = "Modificación de secuencia OA1 Matemática",
+        tipoPermiso = "Cambio de Planificación",
+        fechaSolicitud = "14 Oct 2026",
+        estado = "ACEPTADO",
+        motivoDocente = "Se requiere incluir 1 clase extra de nivelación antes de la prueba final.",
+        respuestaUtp = "Aprobado por Jefatura UTP. Se actualizó el calendario escolar del curso."
+    ),
+    SolicitudPermiso(
+        id = "sol_2",
+        titulo = "Aplicación de Evaluación Diferida (Lucas Morales)",
+        tipoPermiso = "Evaluación Diferida",
+        fechaSolicitud = "22 Oct 2026",
+        estado = "PENDIENTE",
+        motivoDocente = "Estudiante presentó licencia médica durante la prueba sumativa.",
+        respuestaUtp = "En revisión por la Coordinadora PIE y UTP."
+    ),
+    SolicitudPermiso(
+        id = "sol_3",
+        titulo = "Salida Pedagógica a Museo de Ciencias",
+        tipoPermiso = "Permiso Administrativo",
+        fechaSolicitud = "28 Oct 2026",
+        estado = "RECHAZADO",
+        motivoDocente = "Actividad complementaria para la unidad de Seres Vivos.",
+        respuestaUtp = "Rechazado debido a tope de fechas con la semana de evaluaciones globales."
     )
+)
+
+class TeacherRepository {
 
     fun getDocentes(): List<DocenteModel> {
         return listOf(
