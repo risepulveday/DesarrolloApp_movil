@@ -60,6 +60,8 @@ fun TeacherPermissionsScreen(
                     }
                 }
 
+                item { com.example.myapplication.ui.components.UnidadesPanel(rol = "DOCENTE") }
+
                 items(solicitudes) { sol ->
                     val (badgeBg, badgeText) = when (sol.estado) {
                         "ACEPTADO" -> Pair(UtpBadgeGreenBg, UtpBadgeGreenText)
