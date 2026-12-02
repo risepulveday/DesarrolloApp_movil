@@ -163,6 +163,7 @@ fun TeacherLibraryScreen(
 
                 // Subir material (PDF, imágenes...) para que Jefatura UTP lo autorice
                 item { MaterialManager(rol = "DOCENTE") }
+                item { com.example.myapplication.ui.components.UnidadesPanel(rol = "DOCENTE") }
 
                 item {
                     Column {

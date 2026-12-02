@@ -273,7 +273,7 @@ fun StudentMaterialScreen(
                 // EVALUACIONES
                 item {
                     Spacer(modifier = Modifier.height(4.dp))
-                    Text("Evaluaciones", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = UtpTextPrimary)
+                    Text("Unidades y evaluaciones", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = UtpTextPrimary)
                 }
 
                 if (evaluaciones.isEmpty()) {
@@ -298,6 +298,7 @@ fun StudentMaterialScreen(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(u.titulo, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = UtpTextPrimary)
                                 Text("${u.asignatura.displayName} • Unidad ${u.numero}", fontSize = 10.sp, color = UtpTextSecondary)
+                                Text(u.descripcion, fontSize = 11.sp, color = UtpTextSecondary)
                             }
                             Button(
                                 onClick = { u.id.removePrefix("u").toLongOrNull()?.let(onStartQuiz) },
